@@ -1,0 +1,85 @@
+<div class="container py-4" *ngIf="pet">
+  <div class="row">
+    <div class="col-md-8">
+      <div class="card">
+        <div class="card-body">
+          <h1 class="card-title">{{ pet.name }}</h1>
+          <p class="text-muted">{{ pet.species | titlecase }} • {{ pet.breed }}</p>
+          
+          <div class="row mb-3">
+            <div class="col-md-6">
+              <p><strong>Age:</strong> {{ getAgeText(pet.age, pet.ageUnit) }}</p>
+              <p><strong>Gender:</strong> {{ pet.gender | titlecase }}</p>
+              <p><strong>Size:</strong> {{ pet.size | titlecase }}</p>
+            </div>
+            <div class="col-md-6">
+              <p><strong>Color:</strong> {{ pet.color }}</p>
+              <p><strong>Health Status:</strong> {{ pet.healthStatus | titlecase }}</p>
+              <p><strong>Vaccination:</strong> {{ pet.vaccinationStatus | titlecase }}</p>
+            </div>
+          </div>
+
+          <h5>Description</h5>
+          <p>{{ pet.description }}</p>
+
+          <div class="row mb-3">
+            <div class="col-md-6">
+              <p><strong>Spayed/Neutered:</strong> {{ pet.spayedNeutered ? 'Yes' : 'No' }}</p>
+              <p><strong>Microchipped:</strong> {{ pet.microchipped ? 'Yes' : 'No' }}</p>
+            </div>
+            <div class="col-md-6">
+              <p><strong>Location:</strong> {{ pet.location.city }}, {{ pet.location.state }}</p>
+              <p><strong>Adoption Fee:</strong> <span class="h5 text-primary">${{ pet.adoptionFee }}</span></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-4">
+      <div class="card">
+        <div class="card-body">
+          <h5>Contact Information</h5>
+          <p><strong>Name:</strong> {{ pet.contactInfo.name }}</p>
+          <p><strong>Phone:</strong> {{ pet.contactInfo.phone }}</p>
+          <p><strong>Email:</strong> {{ pet.contactInfo.email }}</p>
+          
+          <div class="d-grid gap-2 mt-3">
+            <a [routerLink]="['/adopt', pet._id]" class="btn btn-primary">
+              <i class="fas fa-heart me-2"></i>
+              Apply for Adoption
+            </a>
+            <a routerLink="/pets" class="btn btn-outline-secondary">
+              <i class="fas fa-arrow-left me-2"></i>
+              Back to Pets
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="row mt-4" *ngIf="pet.images.length > 0">
+    <div class="col-12">
+      <h5>Photos</h5>
+      <div class="row">
+        <div *ngFor="let image of pet.images" class="col-md-3 mb-3">
+          <img [src]="image" class="img-fluid rounded" [alt]="pet.name + ' photo'">
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div *ngIf="loading" class="container py-5 text-center">
+  <div class="spinner-border text-primary" role="status">
+    <span class="visually-hidden">Loading...</span>
+  </div>
+  <p class="mt-2">Loading pet details...</p>
+</div>
+
+<div *ngIf="error" class="container py-5">
+  <div class="error text-center">
+    {{ error }}
+  </div>
+</div>

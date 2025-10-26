@@ -1,0 +1,171 @@
+<div class="container py-5">
+  <div class="row justify-content-center">
+    <div class="col-md-8 col-lg-6">
+      <div class="card">
+        <div class="card-body">
+          <h2 class="card-title text-center mb-4">
+            <i class="fas fa-user-plus me-2"></i>
+            Create Account
+          </h2>
+
+          <div *ngIf="error" class="error">
+            {{ error }}
+          </div>
+
+          <form (ngSubmit)="onSubmit()">
+            <div class="row">
+              <div class="col-md-6">
+                <div class="mb-3">
+                  <label for="name" class="form-label">Full Name *</label>
+                  <input 
+                    type="text" 
+                    class="form-control" 
+                    id="name"
+                    [(ngModel)]="registerData.name"
+                    name="name"
+                    required
+                    placeholder="Enter your full name"
+                  >
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="mb-3">
+                  <label for="email" class="form-label">Email *</label>
+                  <input 
+                    type="email" 
+                    class="form-control" 
+                    id="email"
+                    [(ngModel)]="registerData.email"
+                    name="email"
+                    required
+                    placeholder="Enter your email"
+                  >
+                </div>
+              </div>
+            </div>
+
+            <div class="row">
+              <div class="col-md-6">
+                <div class="mb-3">
+                  <label for="password" class="form-label">Password *</label>
+                  <input 
+                    type="password" 
+                    class="form-control" 
+                    id="password"
+                    [(ngModel)]="registerData.password"
+                    name="password"
+                    required
+                    placeholder="Enter your password"
+                  >
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="mb-3">
+                  <label for="confirmPassword" class="form-label">Confirm Password *</label>
+                  <input 
+                    type="password" 
+                    class="form-control" 
+                    id="confirmPassword"
+                    [(ngModel)]="confirmPassword"
+                    name="confirmPassword"
+                    required
+                    placeholder="Confirm your password"
+                  >
+                </div>
+              </div>
+            </div>
+
+            <div class="mb-3">
+              <label for="phone" class="form-label">Phone Number</label>
+              <input 
+                type="tel" 
+                class="form-control" 
+                id="phone"
+                [(ngModel)]="registerData.phone"
+                name="phone"
+                placeholder="Enter your phone number"
+              >
+            </div>
+
+            <h5 class="mb-3">Address (Optional)</h5>
+            <div class="row">
+              <div class="col-md-8">
+                <div class="mb-3">
+                  <label for="street" class="form-label">Street Address</label>
+                  <input 
+                    type="text" 
+                    class="form-control" 
+                    id="street"
+                    [(ngModel)]="registerData.address.street"
+                    name="street"
+                    placeholder="Enter street address"
+                  >
+                </div>
+              </div>
+              <div class="col-md-4">
+                <div class="mb-3">
+                  <label for="zipCode" class="form-label">ZIP Code</label>
+                  <input 
+                    type="text" 
+                    class="form-control" 
+                    id="zipCode"
+                    [(ngModel)]="registerData.address.zipCode"
+                    name="zipCode"
+                    placeholder="ZIP code"
+                  >
+                </div>
+              </div>
+            </div>
+
+            <div class="row">
+              <div class="col-md-6">
+                <div class="mb-3">
+                  <label for="city" class="form-label">City</label>
+                  <input 
+                    type="text" 
+                    class="form-control" 
+                    id="city"
+                    [(ngModel)]="registerData.address.city"
+                    name="city"
+                    placeholder="Enter city"
+                  >
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="mb-3">
+                  <label for="state" class="form-label">State</label>
+                  <input 
+                    type="text" 
+                    class="form-control" 
+                    id="state"
+                    [(ngModel)]="registerData.address.state"
+                    name="state"
+                    placeholder="Enter state"
+                  >
+                </div>
+              </div>
+            </div>
+
+            <div class="d-grid">
+              <button 
+                type="submit" 
+                class="btn btn-primary"
+                [disabled]="loading"
+              >
+                <span *ngIf="loading" class="spinner-border spinner-border-sm me-2" role="status"></span>
+                {{ loading ? 'Creating Account...' : 'Create Account' }}
+              </button>
+            </div>
+          </form>
+
+          <div class="text-center mt-3">
+            <p class="mb-0">
+              Already have an account? 
+              <a routerLink="/login" class="text-decoration-none">Login here</a>
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

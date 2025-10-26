@@ -1,0 +1,188 @@
+<div class="container-fluid py-4">
+  <div class="row">
+    <div class="col-12">
+      <h1 class="mb-4">
+        <i class="fas fa-paw me-2"></i>
+        Available Pets for Adoption
+      </h1>
+    </div>
+  </div>
+
+  <!-- Filters Section -->
+  <div class="filter-section">
+    <div class="row">
+      <div class="col-md-3">
+        <label for="search" class="form-label">Search</label>
+        <input 
+          type="text" 
+          class="form-control" 
+          id="search"
+          [(ngModel)]="filters.search"
+          (ngModelChange)="onFilterChange()"
+          placeholder="Search pets..."
+        >
+      </div>
+      <div class="col-md-2">
+        <label for="species" class="form-label">Species</label>
+        <select 
+          class="form-select" 
+          id="species"
+          [(ngModel)]="filters.species"
+          (ngModelChange)="onFilterChange()"
+        >
+          <option value="">All Species</option>
+          <option *ngFor="let species of speciesOptions" [value]="species">
+            {{ species | titlecase }}
+          </option>
+        </select>
+      </div>
+      <div class="col-md-2">
+        <label for="gender" class="form-label">Gender</label>
+        <select 
+          class="form-select" 
+          id="gender"
+          [(ngModel)]="filters.gender"
+          (ngModelChange)="onFilterChange()"
+        >
+          <option value="">All Genders</option>
+          <option *ngFor="let gender of genderOptions" [value]="gender">
+            {{ gender | titlecase }}
+          </option>
+        </select>
+      </div>
+      <div class="col-md-2">
+        <label for="size" class="form-label">Size</label>
+        <select 
+          class="form-select" 
+          id="size"
+          [(ngModel)]="filters.size"
+          (ngModelChange)="onFilterChange()"
+        >
+          <option value="">All Sizes</option>
+          <option *ngFor="let size of sizeOptions" [value]="size">
+            {{ size | titlecase }}
+          </option>
+        </select>
+      </div>
+      <div class="col-md-2">
+        <label for="location" class="form-label">Location</label>
+        <input 
+          type="text" 
+          class="form-control" 
+          id="location"
+          [(ngModel)]="filters.location"
+          (ngModelChange)="onFilterChange()"
+          placeholder="City..."
+        >
+      </div>
+      <div class="col-md-1 d-flex align-items-end">
+        <button class="btn btn-outline-secondary" (click)="clearFilters()">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Results Count -->
+  <div class="row mb-3">
+    <div class="col-12">
+      <p class="text-muted">
+        Showing {{ pets.length }} of {{ total }} pets
+      </p>
+    </div>
+  </div>
+
+  <!-- Loading State -->
+  <div *ngIf="loading" class="loading">
+    <div class="spinner-border text-primary" role="status">
+      <span class="visually-hidden">Loading...</span>
+    </div>
+    <p class="mt-2">Loading pets...</p>
+  </div>
+
+  <!-- Error State -->
+  <div *ngIf="error" class="error">
+    {{ error }}
+  </div>
+
+  <!-- Pets Grid -->
+  <div *ngIf="!loading && !error" class="row">
+    <div *ngFor="let pet of pets" class="col-lg-3 col-md-4 col-sm-6 mb-4">
+      <div class="card pet-card h-100">
+        <div class="position-relative">
+          <img 
+            [src]="pet.images[0] || 'assets/no-image.png'" 
+            class="card-img-top pet-image"
+            [alt]="pet.name"
+            (error)="$event.target.src='assets/no-image.png'"
+          >
+          <span class="badge bg-success position-absolute top-0 end-0 m-2">
+            {{ pet.status | titlecase }}
+          </span>
+        </div>
+        
+        <div class="card-body d-flex flex-column">
+          <h5 class="card-title">{{ pet.name }}</h5>
+          <p class="card-text text-muted">
+            <i class="fas fa-dog me-1"></i>
+            {{ pet.species | titlecase }} • {{ pet.breed }}
+          </p>
+          <p class="card-text">
+            <small class="text-muted">
+              <i class="fas fa-calendar-alt me-1"></i>
+              {{ getAgeText(pet.age, pet.ageUnit) }} • 
+              <i class="fas fa-venus-mars me-1"></i>
+              {{ pet.gender | titlecase }} • 
+              <i class="fas fa-ruler me-1"></i>
+              {{ pet.size | titlecase }}
+            </small>
+          </p>
+          <p class="card-text">{{ pet.description | slice:0:100 }}{{ pet.description.length > 100 ? '...' : '' }}</p>
+          
+          <div class="mt-auto">
+            <div class="d-flex justify-content-between align-items-center">
+              <span class="h5 text-primary mb-0">${{ pet.adoptionFee }}</span>
+              <a [routerLink]="['/pets', pet._id]" class="btn btn-primary btn-sm">
+                View Details
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- No Results -->
+  <div *ngIf="!loading && !error && pets.length === 0" class="text-center py-5">
+    <i class="fas fa-search fa-3x text-muted mb-3"></i>
+    <h3 class="text-muted">No pets found</h3>
+    <p class="text-muted">Try adjusting your search criteria or check back later for new pets.</p>
+  </div>
+
+  <!-- Pagination -->
+  <div *ngIf="!loading && !error && totalPages > 1" class="row mt-4">
+    <div class="col-12">
+      <nav aria-label="Pets pagination">
+        <ul class="pagination justify-content-center">
+          <li class="page-item" [class.disabled]="currentPage === 1">
+            <button class="page-link" (click)="onPageChange(currentPage - 1)" [disabled]="currentPage === 1">
+              <i class="fas fa-chevron-left"></i>
+            </button>
+          </li>
+          
+          <li *ngFor="let page of getPageNumbers()" class="page-item" [class.active]="page === currentPage">
+            <button class="page-link" (click)="onPageChange(page)">
+              {{ page }}
+            </button>
+          </li>
+          
+          <li class="page-item" [class.disabled]="currentPage === totalPages">
+            <button class="page-link" (click)="onPageChange(currentPage + 1)" [disabled]="currentPage === totalPages">
+              <i class="fas fa-chevron-right"></i>
+            </button>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </div>
+</div>
